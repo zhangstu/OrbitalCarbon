@@ -8,8 +8,8 @@ This file records the calculation used by `scripts/plot_evaluation_compute_compo
 - Unit: tCO2e manufacturing carbon.
 - OrbitalCarbon distributions are Monte Carlo outputs with the same sample count and seed used by Table 3.
 - Baseline papers do not provide GPU/CPU/memory/storage separable values in the Table 3 comparison frame.
-- Therefore LLMSpace, NE, and EIR component markers are proportional allocations of each recomputed deterministic computing total using OrbitalCarbon component median shares.
-- Baseline computing totals (LLMSpace/NE/EIR): 0.960000000/0.970993000/6.211011520 tCO2e.
+- Therefore LLMSpace, NE, and DirtyBits component markers are proportional allocations of each recomputed deterministic computing total using OrbitalCarbon component median shares.
+- Baseline computing totals (LLMSpace/NE/DirtyBits): 0.960000000/0.970993000/6.211011520 tCO2e.
 
 ## Main Assumptions
 
@@ -20,7 +20,7 @@ This file records the calculation used by `scripts/plot_evaluation_compute_compo
 
 ## Median Shares Used For Baseline Allocation
 
-| Component | OrbitalCarbon median | Median share | LLMSpace allocated | NE allocated | EIR allocated |
+| Component | OrbitalCarbon median | Median share | LLMSpace allocated | NE allocated | DirtyBits allocated |
 |---|---:|---:|---:|---:|---:|
 | GPU | 0.147729088 | 0.220078469 | 0.211275330 | 0.213694653 | 1.366909904 |
 | CPU | 0.036746067 | 0.054742220 | 0.052552531 | 0.053154313 | 0.340004560 |
@@ -29,7 +29,7 @@ This file records the calculation used by `scripts/plot_evaluation_compute_compo
 
 ## OrbitalCarbon Percentiles And Baselines
 
-| Component | P5 | P10 | P50 | P90 | P95 | LLMSpace | NE | EIR |
+| Component | P5 | P10 | P50 | P90 | P95 | LLMSpace | NE | DirtyBits |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | GPU | 0.108362468 | 0.115555030 | 0.147729088 | 0.176859538 | 0.183835194 | 0.211275330 | 0.213694653 | 1.366909904 |
 | CPU | 0.027023953 | 0.028501322 | 0.036746067 | 0.049825961 | 0.053873410 | 0.052552531 | 0.053154313 | 0.340004560 |

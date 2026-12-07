@@ -7,7 +7,7 @@ This note records the calculation process for the `Computing system` row in Tabl
 - Configuration: Starlink-V1-class satellite with an NVIDIA DGX H100-class COTS node and Falcon-9 launch, following LLMSpace Table 6.
 - Table 3 reports the manufacturing carbon of the computing hardware in the `Computing system` row; launch and re-entry allocation are reported in separate rows.
 - LLMSpace uses the COTS DGX H100 `computing HW` manufacturing carbon reported in LLMSpace Table 6.
-- NE and EIR baseline columns use the LLMSpace Table 6 COTS experimental values shown in the provided figure.
+- NE and DirtyBits baseline columns use the LLMSpace Table 6 COTS experimental values shown in the provided figure.
 
 ## OrbitalCarbon Formula
 
@@ -81,7 +81,7 @@ Baseline computing-hardware values follow the LLMSpace Table 6 COTS experimental
 |---|---|---:|---:|
 | LLMSpace | Table 6 COTS DGX H100 `computing HW` | 960.000000 | 0.960000000 |
 | NE | Table 6 COTS `computing HW` experimental value | 960.000000 | 0.960000000 |
-| EIR | Table 6 COTS `computing HW` experimental value | 960.000000 | 0.960000000 |
+| DirtyBits | Table 6 COTS `computing HW` experimental value | 960.000000 | 0.960000000 |
 
 ### LLMSpace CPA Reconstruction Check
 
@@ -143,8 +143,8 @@ The probability-distribution samples are not embedded in this note. The source f
 | LLMSpace rounded delta tuple (%) | 42.5 | 36.2 | 30.3 | 25.0 | 20.6 |
 | NE delta (%) | 42.523768604 | 36.208584146 | 30.295739328 | 25.037024699 | 20.620989079 |
 | NE rounded delta tuple (%) | 42.5 | 36.2 | 30.3 | 25.0 | 20.6 |
-| EIR delta (%) | 42.523768604 | 36.208584146 | 30.295739328 | 25.037024699 | 20.620989079 |
-| EIR rounded delta tuple (%) | 42.5 | 36.2 | 30.3 | 25.0 | 20.6 |
+| DirtyBits delta (%) | 42.523768604 | 36.208584146 | 30.295739328 | 25.037024699 | 20.620989079 |
+| DirtyBits rounded delta tuple (%) | 42.5 | 36.2 | 30.3 | 25.0 | 20.6 |
 
 Therefore the Table 3 `Computing system` row is:
 

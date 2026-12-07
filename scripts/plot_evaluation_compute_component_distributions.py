@@ -2,7 +2,7 @@
 """Plot component-level compute-carbon distributions for Evaluation.
 
 The plots show OrbitalCarbon Monte Carlo outputs for GPU, CPU, memory, and
-storage manufacturing carbon. Since LLMSpace, NE, and EIR do not provide
+storage manufacturing carbon. Since LLMSpace, NE, and DirtyBits do not provide
 separable GPU/CPU/memory/storage values in the comparison frame, their markers
 are proportional allocations of each deterministic computing-hardware total
 using the OrbitalCarbon component median shares.
@@ -55,7 +55,7 @@ SSD_CAPACITY_GB = 30720.0
 BASELINE_TOTAL_TCO2E = {
     "LLMSpace": 0.960000000,
     "NE": 3583.0 * 271.0 / 1_000_000.0,
-    "EIR": (
+    "DirtyBits": (
         GPU_COUNT * H100_DIE_AREA_CM2 * 0.250
         + CPU_COUNT * CPU_EFFECTIVE_DIE_AREA_CM2 * 0.250
         + (HBM3_CAPACITY_GB + SYSTEM_DRAM_CAPACITY_GB)
@@ -250,7 +250,7 @@ def write_summary(
             "spacecarbon_p95_tco2e",
             "LLMSpace_allocated_tco2e",
             "NE_allocated_tco2e",
-            "EIR_allocated_tco2e",
+            "DirtyBits_allocated_tco2e",
         ]
         writer = csv.DictWriter(f, fieldnames=fieldnames)
         writer.writeheader()
@@ -266,7 +266,7 @@ def write_summary(
                     "spacecarbon_p95_tco2e": f"{qs[95]:.9f}",
                     "LLMSpace_allocated_tco2e": f"{baselines['LLMSpace'][component]:.9f}",
                     "NE_allocated_tco2e": f"{baselines['NE'][component]:.9f}",
-                    "EIR_allocated_tco2e": f"{baselines['EIR'][component]:.9f}",
+                    "DirtyBits_allocated_tco2e": f"{baselines['DirtyBits'][component]:.9f}",
                 }
             )
 
@@ -283,12 +283,12 @@ def write_summary(
         "- Unit: tCO2e manufacturing carbon.",
         "- OrbitalCarbon distributions are Monte Carlo outputs with the same sample count and seed used by Table 3.",
         "- Baseline papers do not provide GPU/CPU/memory/storage separable values in the Table 3 comparison frame.",
-        "- Therefore LLMSpace, NE, and EIR component markers are proportional allocations of each recomputed deterministic computing total using OrbitalCarbon component median shares.",
+        "- Therefore LLMSpace, NE, and DirtyBits component markers are proportional allocations of each recomputed deterministic computing total using OrbitalCarbon component median shares.",
         (
-            "- Baseline computing totals (LLMSpace/NE/EIR): "
+            "- Baseline computing totals (LLMSpace/NE/DirtyBits): "
             f"{BASELINE_TOTAL_TCO2E['LLMSpace']:.9f}/"
             f"{BASELINE_TOTAL_TCO2E['NE']:.9f}/"
-            f"{BASELINE_TOTAL_TCO2E['EIR']:.9f} tCO2e."
+            f"{BASELINE_TOTAL_TCO2E['DirtyBits']:.9f} tCO2e."
         ),
         "",
         "## Main Assumptions",
@@ -300,7 +300,7 @@ def write_summary(
         "",
         "## Median Shares Used For Baseline Allocation",
         "",
-        "| Component | OrbitalCarbon median | Median share | LLMSpace allocated | NE allocated | EIR allocated |",
+        "| Component | OrbitalCarbon median | Median share | LLMSpace allocated | NE allocated | DirtyBits allocated |",
         "|---|---:|---:|---:|---:|---:|",
     ]
     for component in COMPONENTS:
@@ -309,14 +309,14 @@ def write_summary(
             f"| {component} | {medians[component]:.9f} | {share:.9f} | "
             f"{BASELINE_TOTAL_TCO2E['LLMSpace'] * share:.9f} | "
             f"{BASELINE_TOTAL_TCO2E['NE'] * share:.9f} | "
-            f"{BASELINE_TOTAL_TCO2E['EIR'] * share:.9f} |"
+            f"{BASELINE_TOTAL_TCO2E['DirtyBits'] * share:.9f} |"
         )
     md.extend(
         [
             "",
             "## OrbitalCarbon Percentiles And Baselines",
             "",
-            "| Component | P5 | P10 | P50 | P90 | P95 | LLMSpace | NE | EIR |",
+            "| Component | P5 | P10 | P50 | P90 | P95 | LLMSpace | NE | DirtyBits |",
             "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
         ]
     )
@@ -327,7 +327,7 @@ def write_summary(
             + " | ".join(f"{qs[p]:.9f}" for p in PERCENTILES)
             + f" | {baselines['LLMSpace'][component]:.9f}"
             + f" | {baselines['NE'][component]:.9f}"
-            + f" | {baselines['EIR'][component]:.9f} |"
+            + f" | {baselines['DirtyBits'][component]:.9f} |"
         )
     md.extend(
         [
@@ -356,7 +356,7 @@ def draw_component(
 ) -> None:
     arr = np.asarray(values, dtype=float)
     xs, density = kde_line(arr)
-    baseline_values = [baselines[name][component] for name in ("LLMSpace", "NE", "EIR")]
+    baseline_values = [baselines[name][component] for name in ("LLMSpace", "NE", "DirtyBits")]
     xmin = min(float(arr.min()), min(baseline_values))
     xmax = max(float(arr.max()), max(baseline_values))
     padding = max((xmax - xmin) * 0.08, 0.004)
@@ -365,14 +365,14 @@ def draw_component(
     colors = {
         "LLMSpace": "#B33A3A",
         "NE": "#2D8A57",
-        "EIR": "#7A4AA0",
+        "DirtyBits": "#7A4AA0",
     }
     linestyles = {
         "LLMSpace": "-",
         "NE": "--",
-        "EIR": ":",
+        "DirtyBits": ":",
     }
-    for baseline in ("LLMSpace", "NE", "EIR"):
+    for baseline in ("LLMSpace", "NE", "DirtyBits"):
         ax.axvline(
             baselines[baseline][component],
             color=colors[baseline],

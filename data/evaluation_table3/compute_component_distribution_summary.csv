@@ -1,4 +1,4 @@
-component,spacecarbon_p5_tco2e,spacecarbon_p10_tco2e,spacecarbon_p50_tco2e,spacecarbon_p90_tco2e,spacecarbon_p95_tco2e,LLMSpace_allocated_tco2e,NE_allocated_tco2e,EIR_allocated_tco2e
+component,spacecarbon_p5_tco2e,spacecarbon_p10_tco2e,spacecarbon_p50_tco2e,spacecarbon_p90_tco2e,spacecarbon_p95_tco2e,LLMSpace_allocated_tco2e,NE_allocated_tco2e,DirtyBits_allocated_tco2e
 GPU,0.108362468,0.115555030,0.147729088,0.176859538,0.183835194,0.211275330,0.213694653,1.366909904
 CPU,0.027023953,0.028501322,0.036746067,0.049825961,0.053873410,0.052552531,0.053154313,0.340004560
 Memory,0.273633889,0.277996214,0.293837485,0.310722396,0.314889123,0.420232824,0.425044927,2.718823864

@@ -648,8 +648,8 @@ def main() -> None:
                 "total_kgco2e": ne_total_kg,
                 "total_tco2e": kg_to_t(ne_total_kg),
             },
-            "EIR": {
-                "method": "Dirty Bits deterministic compute intensities mapped to the DGX H100 hardware capacities",
+            "DirtyBits": {
+                "method": "DirtyBits deterministic compute intensities mapped to the DGX H100 hardware capacities",
                 "processor_cpa_kgco2e_per_cm2": eir_processor_cpa_kg_per_cm2,
                 "gpu_kgco2e": eir_gpu_kg,
                 "cpu_kgco2e": eir_cpu_kg,
@@ -874,7 +874,7 @@ def main() -> None:
                 "reentry": None,
             },
         },
-        "EIR": {
+        "DirtyBits": {
             "Solar array": {"manu": 3.25, "launch": 0.59, "reentry": None},
             "Battery": {"manu": 0.63, "launch": 0.51, "reentry": None},
             "Radiative cooling": {"manu": None, "launch": None, "reentry": None},
@@ -889,7 +889,7 @@ def main() -> None:
     table6_total_lifecycle_t = {
         "LLMSpace": 16.57,
         "NE": 12.90,
-        "EIR": 11.87,
+        "DirtyBits": 11.87,
     }
     eir_dirtybits_reentry_components_t: Dict[str, Optional[float]] = {
         "Solar array": kg_to_t(
@@ -909,7 +909,7 @@ def main() -> None:
         ),
     }
     for component, reentry_tco2e in eir_dirtybits_reentry_components_t.items():
-        table6_component_baselines["EIR"][component]["reentry"] = reentry_tco2e
+        table6_component_baselines["DirtyBits"][component]["reentry"] = reentry_tco2e
     constants["launch"]["eir_dirtybits_reentry_component_allocation_tco2e"] = (
         eir_dirtybits_reentry_components_t
     )
@@ -921,7 +921,7 @@ def main() -> None:
     )
     constants["baseline_table6_cots_reentry_policy"] = (
         "LLMSpace and NE re-entry are not reported in LLMSpace Table 6 COTS; "
-        "EIR re-entry is completed with the Dirty Bits Falcon-9 re-entry intensity."
+        "DirtyBits re-entry is completed with the DirtyBits Falcon-9 re-entry intensity."
     )
     table6_baseline_rows: Dict[str, Dict[str, Optional[float]]] = {}
     for baseline, component_map in table6_component_baselines.items():
@@ -965,7 +965,7 @@ def main() -> None:
         }
         for p in PERCENTILES:
             csv_row[f"spacecarbon_{percentile_key(p)}_tco2e"] = fmt_value(qs[p])
-        for baseline in ("LLMSpace", "NE", "EIR"):
+        for baseline in ("LLMSpace", "NE", "DirtyBits"):
             value = baselines[baseline][row]
             csv_row[f"{baseline}_value_tco2e"] = fmt_value(value)
             csv_row[f"{baseline}_delta_tuple_percent"] = fmt_delta_tuple(value, qs)
@@ -976,7 +976,7 @@ def main() -> None:
             f"& {spacecarbon_cells} "
             f"& {fmt_value(baselines['LLMSpace'][row])} & {fmt_delta_tuple(baselines['LLMSpace'][row], qs)} "
             f"& {fmt_value(baselines['NE'][row])} & {fmt_delta_tuple(baselines['NE'][row], qs)} "
-            f"& {fmt_value(baselines['EIR'][row])} & {fmt_delta_tuple(baselines['EIR'][row], qs)} \\\\"
+            f"& {fmt_value(baselines['DirtyBits'][row])} & {fmt_delta_tuple(baselines['DirtyBits'][row], qs)} \\\\"
         )
 
     component_display_labels = {
@@ -1016,7 +1016,7 @@ def main() -> None:
                 ] = f"{qs[p]:.9f}"
             row[f"spacecarbon_{category}_median_p5_p95_tco2e"] = fmt_interval(qs)
             latex_cells.append(fmt_latex_interval(qs))
-        for baseline in ("LLMSpace", "NE", "EIR"):
+        for baseline in ("LLMSpace", "NE", "DirtyBits"):
             for category in ("manu", "launch", "reentry"):
                 value = component_baselines[baseline][component][category]
                 row[f"{baseline}_{category}_tco2e"] = (
@@ -1051,7 +1051,7 @@ def main() -> None:
                 category_display_labels[category],
             ]
             percentile_latex_cells.extend(fmt_spacecarbon_latex_cells(qs))
-            for baseline in ("LLMSpace", "NE", "EIR"):
+            for baseline in ("LLMSpace", "NE", "DirtyBits"):
                 value = component_baselines[baseline][component][category]
                 percentile_row[f"{baseline}_tco2e"] = (
                     "" if value is None else f"{value:.9f}"
@@ -1129,7 +1129,7 @@ def main() -> None:
     computing_qs_kg = percentiles(computing_detail_samples["total_kg"])
     computing_qs_t = {p: kg_to_t(v) for p, v in computing_qs_kg.items()}
     computing_delta_by_baseline: Dict[str, Dict[int, float]] = {}
-    for baseline in ("LLMSpace", "NE", "EIR"):
+    for baseline in ("LLMSpace", "NE", "DirtyBits"):
         computing_baseline_t = baselines[baseline]["Computing system"]
         if computing_baseline_t is None:
             raise ValueError("Computing-system baseline is required for calculation log")
@@ -1220,8 +1220,8 @@ def main() -> None:
         f"| LLMSpace delta tuple | {launch_row['LLMSpace_delta_tuple_percent']} |",
         f"| NE value (tCO2e) | {baselines['NE']['Launch']:.9f} |",
         f"| NE delta tuple | {launch_row['NE_delta_tuple_percent']} |",
-        f"| EIR value (tCO2e) | {baselines['EIR']['Launch']:.9f} |",
-        f"| EIR delta tuple | {launch_row['EIR_delta_tuple_percent']} |",
+        f"| DirtyBits value (tCO2e) | {baselines['DirtyBits']['Launch']:.9f} |",
+        f"| DirtyBits delta tuple | {launch_row['DirtyBits_delta_tuple_percent']} |",
         "",
         "## LaTeX Row",
         "",
@@ -1243,7 +1243,7 @@ def main() -> None:
         "- Configuration: Starlink-V1-class satellite with an NVIDIA DGX H100-class COTS node and Falcon-9 launch, following LLMSpace Table 6.",
         "- Table 3 reports the manufacturing carbon of the computing hardware in the `Computing system` row; launch and re-entry allocation are reported in separate rows.",
         "- LLMSpace uses the COTS DGX H100 `computing HW` manufacturing carbon reported in LLMSpace Table 6.",
-        "- NE and EIR baseline columns use the LLMSpace Table 6 COTS experimental values shown in the provided figure.",
+        "- NE and DirtyBits baseline columns use the LLMSpace Table 6 COTS experimental values shown in the provided figure.",
         "",
         "## OrbitalCarbon Formula",
         "",
@@ -1324,7 +1324,7 @@ def main() -> None:
             "960.000000 | 0.960000000 |"
         ),
         (
-            "| EIR | Table 6 COTS `computing HW` experimental value | "
+            "| DirtyBits | Table 6 COTS `computing HW` experimental value | "
             "960.000000 | 0.960000000 |"
         ),
         "",
@@ -1401,7 +1401,7 @@ def main() -> None:
             + " |",
         ]
     )
-    for baseline in ("LLMSpace", "NE", "EIR"):
+    for baseline in ("LLMSpace", "NE", "DirtyBits"):
         calculation_md.extend(
             [
                 f"| {baseline} delta (%) | "
@@ -1452,10 +1452,10 @@ def main() -> None:
         f"- Falcon 9 second-stage + fairing re-entry mass: {constants['launch']['falcon9_second_stage_fairing_reentry_mass_kg']:.0f} kg",
         f"- Re-entry factor: {constants['launch']['reentry_factor_kgco2e_per_reentering_kg']:.1f} kgCO2e/kg",
         f"- Full-utilization re-entry intensity with payload burn-up: {reentry_intensity_full_util:.2f} kgCO2e/kg payload",
-        f"- Dirty Bits Falcon 9 re-entry intensity used for EIR: {dirtybits_reentry_intensity:.2f} kgCO2e/kg payload",
-        "- Baseline launch values are taken directly from the LLMSpace Table 6 COTS experiment rather than recomputed with Dirty Bits factors.",
+        f"- DirtyBits Falcon 9 re-entry intensity used for DirtyBits: {dirtybits_reentry_intensity:.2f} kgCO2e/kg payload",
+        "- Baseline launch values are taken directly from the LLMSpace Table 6 COTS experiment rather than recomputed with DirtyBits factors.",
         "- LLMSpace and NE baseline re-entry values are not reported in LLMSpace Table 6 COTS and are shown as dashes.",
-        "- EIR baseline re-entry values are completed with the Dirty Bits Falcon 9 re-entry intensity.",
+        "- DirtyBits baseline re-entry values are completed with the DirtyBits Falcon 9 re-entry intensity.",
         f"- Payload mass inferred from LLMSpace COTS launch allocation: {payload_mass_kg:.2f} kg",
         "- Baseline component entries in the expanded table use only the manufacturing and launch values reported in LLMSpace Table 6 COTS.",
         f"- Payload utilization source: data/falcon9_payload_utilization_leo_percent.csv",
@@ -1478,7 +1478,7 @@ def main() -> None:
         "",
         f"- LLMSpace computing hardware: {baseline_compute_hardware['LLMSpace']['total_kgco2e']:.2f} kgCO2e ({baseline_compute_hardware['LLMSpace']['total_tco2e']:.6f} tCO2e), from LLMSpace Table 6 COTS DGX H100 computing-HW.",
         "- NE computing hardware: 960.00 kgCO2e (0.960000 tCO2e), from LLMSpace Table 6 COTS `computing HW`.",
-        "- EIR computing hardware: 960.00 kgCO2e (0.960000 tCO2e), from LLMSpace Table 6 COTS `computing HW`.",
+        "- DirtyBits computing hardware: 960.00 kgCO2e (0.960000 tCO2e), from LLMSpace Table 6 COTS `computing HW`.",
         "- These baseline values are used only for Table 3 comparison and delta columns; they are not used as OrbitalCarbon residual calibration.",
         "",
         "## OrbitalCarbon Manufacturing Constants",
@@ -1526,15 +1526,15 @@ def main() -> None:
         "",
         "## Baseline Values",
         "",
-        "Manufacturing and launch baseline values are taken from the LLMSpace Table 6 COTS experimental table in the provided figure. LLMSpace and NE re-entry are not reported there and are shown as `--`; EIR re-entry is completed with the Dirty Bits Falcon 9 re-entry calculation.",
+        "Manufacturing and launch baseline values are taken from the LLMSpace Table 6 COTS experimental table in the provided figure. LLMSpace and NE re-entry are not reported there and are shown as `--`; DirtyBits re-entry is completed with the DirtyBits Falcon 9 re-entry calculation.",
         "",
-        "| Carbon source | LLMSpace | NE | EIR |",
+        "| Carbon source | LLMSpace | NE | DirtyBits |",
         "|---|---:|---:|---:|",
     ]
     for row in rows:
         deterministic_md.append(
             f"| {row} | {fmt_value(baselines['LLMSpace'][row])} | "
-            f"{fmt_value(baselines['NE'][row])} | {fmt_value(baselines['EIR'][row])} |"
+            f"{fmt_value(baselines['NE'][row])} | {fmt_value(baselines['DirtyBits'][row])} |"
         )
     deterministic_md.append("")
     (OUT / "deterministic_values.md").write_text("\n".join(deterministic_md))

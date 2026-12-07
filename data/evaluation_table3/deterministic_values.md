@@ -16,10 +16,10 @@ All values below are deterministic constants used by `scripts/compute_evaluation
 - Falcon 9 second-stage + fairing re-entry mass: 5700 kg
 - Re-entry factor: 119.2 kgCO2e/kg
 - Full-utilization re-entry intensity with payload burn-up: 149.00 kgCO2e/kg payload
-- Dirty Bits Falcon 9 re-entry intensity used for EIR: 158.03 kgCO2e/kg payload
-- Baseline launch values are taken directly from the LLMSpace Table 6 COTS experiment rather than recomputed with Dirty Bits factors.
+- DirtyBits Falcon 9 re-entry intensity used for DirtyBits: 158.03 kgCO2e/kg payload
+- Baseline launch values are taken directly from the LLMSpace Table 6 COTS experiment rather than recomputed with DirtyBits factors.
 - LLMSpace and NE baseline re-entry values are not reported in LLMSpace Table 6 COTS and are shown as dashes.
-- EIR baseline re-entry values are completed with the Dirty Bits Falcon 9 re-entry intensity.
+- DirtyBits baseline re-entry values are completed with the DirtyBits Falcon 9 re-entry intensity.
 - Payload mass inferred from LLMSpace COTS launch allocation: 538.62 kg
 - Baseline component entries in the expanded table use only the manufacturing and launch values reported in LLMSpace Table 6 COTS.
 - Payload utilization source: data/falcon9_payload_utilization_leo_percent.csv
@@ -34,7 +34,7 @@ All values below are deterministic constants used by `scripts/compute_evaluation
 
 - LLMSpace computing hardware: 960.00 kgCO2e (0.960000 tCO2e), from LLMSpace Table 6 COTS DGX H100 computing-HW.
 - NE computing hardware: 960.00 kgCO2e (0.960000 tCO2e), from LLMSpace Table 6 COTS `computing HW`.
-- EIR computing hardware: 960.00 kgCO2e (0.960000 tCO2e), from LLMSpace Table 6 COTS `computing HW`.
+- DirtyBits computing hardware: 960.00 kgCO2e (0.960000 tCO2e), from LLMSpace Table 6 COTS `computing HW`.
 - These baseline values are used only for Table 3 comparison and delta columns; they are not used as OrbitalCarbon residual calibration.
 
 ## OrbitalCarbon Manufacturing Constants
@@ -82,9 +82,9 @@ All values below are deterministic constants used by `scripts/compute_evaluation
 
 ## Baseline Values
 
-Manufacturing and launch baseline values are taken from the LLMSpace Table 6 COTS experimental table in the provided figure. LLMSpace and NE re-entry are not reported there and are shown as `--`; EIR re-entry is completed with the Dirty Bits Falcon 9 re-entry calculation.
+Manufacturing and launch baseline values are taken from the LLMSpace Table 6 COTS experimental table in the provided figure. LLMSpace and NE re-entry are not reported there and are shown as `--`; DirtyBits re-entry is completed with the DirtyBits Falcon 9 re-entry calculation.
 
-| Carbon source | LLMSpace | NE | EIR |
+| Carbon source | LLMSpace | NE | DirtyBits |
 |---|---:|---:|---:|
 | Total lifecycle embodied carbon | 16.57 | 12.90 | 11.87 |
 | Launch | 7.81 | 6.71 | 5.40 |

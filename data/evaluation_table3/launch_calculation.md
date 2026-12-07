@@ -57,8 +57,8 @@ Delta_percent = (baseline_tCO2e - OrbitalCarbon_percentile_tCO2e) / OrbitalCarbo
 | LLMSpace delta tuple | (-23.2/-24.3/-29.4/-32.0/-86.8)\% |
 | NE value (tCO2e) | 6.710000000 |
 | NE delta tuple | (-34.1/-35.0/-39.3/-41.6/-88.7)\% |
-| EIR value (tCO2e) | 5.400000000 |
-| EIR delta tuple | (-46.9/-47.7/-51.2/-53.0/-90.9)\% |
+| DirtyBits value (tCO2e) | 5.400000000 |
+| DirtyBits delta tuple | (-46.9/-47.7/-51.2/-53.0/-90.9)\% |
 
 ## LaTeX Row
 

@@ -61,7 +61,7 @@ BASELINES: Dict[str, Dict[str, Optional[float]]] = {
         "Bus+comm.": 5.35,
         "Total": 12.90,
     },
-    "EIR": {
+    "DirtyBits": {
         "Solar array": 3.84,
         "Computing HW": 2.85,
         "Cooling": None,

@@ -331,8 +331,8 @@
       "total_kgco2e": 970.993,
       "total_tco2e": 0.9709930000000001
     },
-    "EIR": {
-      "method": "Dirty Bits deterministic compute intensities mapped to the DGX H100 hardware capacities",
+    "DirtyBits": {
+      "method": "DirtyBits deterministic compute intensities mapped to the DGX H100 hardware capacities",
       "processor_cpa_kgco2e_per_cm2": 0.25,
       "gpu_kgco2e": 16.28,
       "cpu_kgco2e": 8.0,
@@ -402,7 +402,7 @@
         "reentry": null
       }
     },
-    "EIR": {
+    "DirtyBits": {
       "Solar array": {
         "manu": 3.25,
         "launch": 0.59,
@@ -433,9 +433,9 @@
   "baseline_table6_cots_total_lifecycle_tco2e": {
     "LLMSpace": 16.57,
     "NE": 12.9,
-    "EIR": 11.87
+    "DirtyBits": 11.87
   },
-  "baseline_table6_cots_reentry_policy": "LLMSpace and NE re-entry are not reported in LLMSpace Table 6 COTS; EIR re-entry is completed with the Dirty Bits Falcon-9 re-entry intensity.",
+  "baseline_table6_cots_reentry_policy": "LLMSpace and NE re-entry are not reported in LLMSpace Table 6 COTS; DirtyBits re-entry is completed with the DirtyBits Falcon-9 re-entry intensity.",
   "baselines_tco2e": {
     "LLMSpace": {
       "Total lifecycle embodied carbon": 16.57,
@@ -457,7 +457,7 @@
       "Battery": null,
       "Radiative cooling": 2.29
     },
-    "EIR": {
+    "DirtyBits": {
       "Total lifecycle embodied carbon": 11.87,
       "Launch": 5.4,
       "Re-entry": null,
@@ -533,7 +533,7 @@
         "reentry": null
       }
     },
-    "EIR": {
+    "DirtyBits": {
       "Solar array": {
         "manu": 3.25,
         "launch": 0.59,

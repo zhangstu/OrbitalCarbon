@@ -1,4 +1,4 @@
-component,carbon_item,spacecarbon_deterministic,spacecarbon_p5_tco2e,spacecarbon_p20_tco2e,spacecarbon_median_tco2e,spacecarbon_p80_tco2e,spacecarbon_p95_tco2e,LLMSpace_tco2e,NE_tco2e,EIR_tco2e
+component,carbon_item,spacecarbon_deterministic,spacecarbon_p5_tco2e,spacecarbon_p20_tco2e,spacecarbon_median_tco2e,spacecarbon_p80_tco2e,spacecarbon_p95_tco2e,LLMSpace_tco2e,NE_tco2e,DirtyBits_tco2e
 Solar array,Manu.,no,2.939323220,3.090862302,3.267248614,3.392666938,3.510777254,3.250000000,,3.250000000
 Solar array,Launch,no,0.768685714,0.779826087,0.835527950,0.867870968,4.484000000,0.590000000,,0.590000000
 Solar array,Re-ent.,no,6.429988571,6.452883958,6.567360891,6.633831368,14.065600000,,,6.429988571

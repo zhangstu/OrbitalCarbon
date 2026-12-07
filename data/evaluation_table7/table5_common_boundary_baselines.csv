@@ -1,4 +1,4 @@
 method,common_components,point_estimate_tco2,empirical_median_tco2,relative_position_vs_median_percent,empirical_percentile_rank_percent,empirical_draws_at_or_below,empirical_draw_count
 LLMSpace,Computing HW + Bus+comm.,6.890000000,8.487782247,-18.824496203,0.000000000,0,50000
 NE,Computing HW + Bus+comm.,8.200000000,8.487782247,-3.390547005,20.834000000,10417,50000
-EIR,Computing HW + Bus+comm.,6.890000000,8.487782247,-18.824496203,0.000000000,0,50000
+DirtyBits,Computing HW + Bus+comm.,6.890000000,8.487782247,-18.824496203,0.000000000,0,50000

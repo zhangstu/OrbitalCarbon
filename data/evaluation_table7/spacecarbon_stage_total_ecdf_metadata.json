@@ -1,0 +1,46 @@
+{
+  "base_seed": 20270707,
+  "caption_claim": "Manufacturing is tightly concentrated around 8.55 tCO2e, while launch has a median of 11.19 tCO2e and a pronounced right tail driven by low payload-utilization realizations.",
+  "caption_note": "Curves show ECDFs of aggregate stage totals across 50,000 OrbitalCarbon KDE realizations after summing the five components within each realization. Filled markers indicate P50 and open markers indicate P5 and P95. The carbon axis is logarithmic, and the ranges are model-realization percentiles rather than confidence intervals.",
+  "distribution": "ECDF of realization-wise aggregate stage totals on a logarithmic carbon axis",
+  "draws_csv": "data/evaluation_table7/spacecarbon_stage_total_realizations.csv",
+  "figures": {
+    "pdf": "Figures/spacecarbon_stage_total_ecdf.pdf",
+    "png": "Figures/spacecarbon_stage_total_ecdf.png",
+    "svg": "Figures/spacecarbon_stage_total_ecdf.svg"
+  },
+  "launch": {
+    "maximum_tco2e": 109845.86570393622,
+    "p20_tco2e": 10.291273243112698,
+    "p50_tco2e": 11.191529780730052,
+    "p5_tco2e": 9.588098320566408,
+    "p80_tco2e": 12.506052307798441,
+    "p95_tco2e": 46.1722658487162,
+    "p99_9_tco2e": 1182.067318244423,
+    "p99_tco2e": 169.79221911735831,
+    "sample_count": 50000
+  },
+  "limitations": [
+    "The extreme launch tail reflects KDE draws near zero payload utilization and should be interpreted as modeled tail exposure, not a frequent operating condition.",
+    "An ECDF displays aggregate stage distributions; component composition remains in the separate stacked-bar figure."
+  ],
+  "manufacturing": {
+    "maximum_tco2e": 9.268040852470943,
+    "p20_tco2e": 8.375543895981838,
+    "p50_tco2e": 8.54943697123851,
+    "p5_tco2e": 8.216838702618086,
+    "p80_tco2e": 8.685507508132826,
+    "p95_tco2e": 8.81243486097211,
+    "p99_9_tco2e": 9.15390102799204,
+    "p99_tco2e": 8.986897197876674,
+    "sample_count": 50000
+  },
+  "model": "OrbitalCarbon",
+  "sample_count": 50000,
+  "scope": [
+    "manufacturing",
+    "launch"
+  ],
+  "source": "The OrbitalCarbon KDE path and inputs recorded in data/evaluation_table7/table7_empirical_kde_metadata.json",
+  "summary_csv": "data/evaluation_table7/spacecarbon_stage_total_distribution_summary.csv"
+}

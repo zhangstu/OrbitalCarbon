@@ -1,0 +1,25 @@
+{
+  "base_seed": 20270707,
+  "caption_claim": "Launch dominates the median manufacturing-plus-launch footprint for computing hardware, cooling, battery, and bus/communication, while manufacturing dominates the solar-array footprint; the KDE path preserves the empirical composition pattern.",
+  "figures": {
+    "pdf": "Figures/component_manufacturing_launch_share.pdf",
+    "png": "Figures/component_manufacturing_launch_share.png",
+    "svg": "Figures/component_manufacturing_launch_share.svg"
+  },
+  "limitations": [
+    "Ground truth is an empirical-input accounting benchmark, not a direct measurement of component emissions.",
+    "Bars report median per-realization shares; values printed inside segments are marginal stage medians and need not sum exactly to the median of the joint total."
+  ],
+  "result_csv": "data/evaluation_table7/component_manufacturing_launch_shares.csv",
+  "sample_count_per_path": 50000,
+  "scope": [
+    "manufacturing",
+    "launch"
+  ],
+  "segment_value_definition": "Numbers below percentages inside the bars are the marginal median stage emissions in tCO2e.",
+  "share_definition": "For each realization and component, stage carbon is divided by that realization's manufacturing-plus-launch total; bars show the median of the resulting share distribution.",
+  "source_data": [
+    "data/evaluation_table7/table7_empirical_kde_results.csv",
+    "the empirical input datasets and KDE grids recorded in data/evaluation_table7/table7_empirical_kde_metadata.json"
+  ]
+}

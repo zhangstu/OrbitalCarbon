@@ -1,0 +1,23 @@
+{
+  "common_boundary_components": [
+    "Computing HW",
+    "Bus+comm."
+  ],
+  "common_boundary_empirical_median_tco2": 8.487782246747162,
+  "empirical_reference_definition": "Bottom-up propagation of the unsmoothed empirical input marginals through the accounting equations; not a direct measurement of system or component emissions.",
+  "evaluation_type": "distribution reconstruction and analytical consistency",
+  "interpretation_limitations": [
+    "No independent system-level emissions measurements are used, so the evaluation does not establish real-world accuracy or superiority over baselines.",
+    "Deterministic baseline values are compared only with the empirical median and located by percentile rank; distances to upper percentiles are not treated as prediction errors.",
+    "Numerical baseline comparisons use only Computing HW and Bus+comm., the component intersection shared by all methods."
+  ],
+  "orbitalcarbon_definition": "Monte Carlo propagation of KDEs fitted to the same empirical input marginals through the same accounting equations.",
+  "outputs": {
+    "common_boundary_csv": "data/evaluation_table7/table5_common_boundary_baselines.csv",
+    "common_boundary_latex": "data/evaluation_table7/table5_common_boundary_rows.tex",
+    "reconstruction_csv": "data/evaluation_table7/table5_distribution_reconstruction.csv",
+    "reconstruction_latex": "data/evaluation_table7/table5_reconstruction_rows.tex"
+  },
+  "percentile_rank_definition": "Percentage of empirical-reference realizations on the common component boundary that are less than or equal to the deterministic point estimate.",
+  "reconstruction_deviation_definition": "Percentile-wise relative difference between the KDE-propagated and empirical-input accounting distributions. It is an implementation-consistency diagnostic, not an accuracy error."
+}

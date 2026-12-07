@@ -1,0 +1,10 @@
+metric,value
+manufacturing_stage_p5_tco2e,8.216838703
+manufacturing_stage_median_tco2e,8.549436971
+manufacturing_stage_p95_tco2e,8.812434861
+launch_stage_p5_tco2e,9.588098321
+launch_stage_median_tco2e,11.191529781
+launch_stage_p95_tco2e,46.172265849
+joint_total_median_tco2e,19.733050439
+manufacturing_median_overall_share_percent,43.245026375
+launch_median_overall_share_percent,56.754973625

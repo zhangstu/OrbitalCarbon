@@ -1,0 +1,6 @@
+component,llmspace_cots_launch_tco2e,falcon9_full_utilization_launch_intensity_kgco2e_per_kg,inferred_component_mass_kg
+Solar array,0.590000000,14.500000000,40.689655172
+Battery,0.510000000,14.500000000,35.172413793
+Radiative cooling,2.410000000,14.500000000,166.206896552
+Computing system,1.890000000,14.500000000,130.344827586
+Satellite bus and communication,2.410000000,14.500000000,166.206896552

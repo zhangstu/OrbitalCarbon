@@ -1,0 +1,569 @@
+{
+  "system": {
+    "satellite_class": "Starlink-V1-class",
+    "compute_node": "NVIDIA DGX H100 COTS node",
+    "rad_hard_included": false,
+    "baseline_source": "LLMSpace Table 6 COTS configuration"
+  },
+  "launch": {
+    "falcon9_payload_capacity_kg": 22800.0,
+    "falcon9_full_utilization_launch_intensity_kgco2e_per_kg": 14.5,
+    "falcon9_second_stage_fairing_reentry_mass_kg": 5700.0,
+    "dirtybits_falcon9_payload_mass_kg": 17500.0,
+    "dirtybits_falcon9_second_stage_fairing_reentry_mass_kg": 5700.0,
+    "reentry_factor_kgco2e_per_reentering_kg": 119.2,
+    "payload_utilization_source": "data/falcon9_payload_utilization_leo_percent.csv",
+    "payload_utilization_year_filter": "Launch_Date year >= 2024",
+    "payload_utilization_data_used": "data/evaluation_table3/launch_payload_utilization_data_used.csv",
+    "payload_utilization_sampling": "Empirical resampling with replacement, used only for OrbitalCarbon uncertainty",
+    "payload_utilization_stats": {
+      "sample_count": 341.0,
+      "source_row_year_min": 2010.0,
+      "source_row_year_max": 2026.0,
+      "filtered_year_min": 2024.0,
+      "utilization_min": 0.0276315789473684,
+      "utilization_p5": 0.175438596491228,
+      "utilization_p20": 0.6798245614035088,
+      "utilization_median": 0.7061403508771931,
+      "utilization_p80": 0.756578947368421,
+      "utilization_p95": 0.7675438596491229,
+      "utilization_max": 0.7894736842105263
+    },
+    "payload_mass_kg_from_llmspace_launch_allocation": 538.6206896551724,
+    "llmspace_cots_launch_component_allocation_tco2e": {
+      "Solar array": 0.59,
+      "Battery": 0.51,
+      "Radiative cooling": 2.41,
+      "Computing system": 1.89,
+      "Satellite bus and communication": 2.41
+    },
+    "eir_table6_launch_component_allocation_tco2e": {
+      "Solar array": 0.59,
+      "Battery": 0.51,
+      "Radiative cooling": null,
+      "Computing system": 1.89,
+      "Satellite bus and communication": 2.41
+    },
+    "launch_component_mass_breakdown": "data/evaluation_table3/launch_component_mass_breakdown.csv",
+    "dirtybits_falcon9_reentry_intensity_kgco2e_per_kg_payload": 158.02514285714284,
+    "eir_dirtybits_reentry_component_allocation_tco2e": {
+      "Solar array": 6.429988571428571,
+      "Battery": 5.558125714285713,
+      "Radiative cooling": null,
+      "Computing system": 20.597759999999994,
+      "Satellite bus and communication": 26.26486857142857
+    }
+  },
+  "baseline_kg": {
+    "llmspace_cots_computing_hw_kg": 960.0
+  },
+  "spacecarbon_calibration_kg": {
+    "battery_mfg_kg": 630.0,
+    "radiative_cooling_mfg_kg": 2290.0,
+    "satellite_bus_comm_mfg_kg": 1630.0
+  },
+  "solar_array_mfg": {
+    "baseline_mfg_kgco2e": 3250.0,
+    "electricity_share": 0.407,
+    "reference_ci_gco2e_per_kwh": 492.32016234338363,
+    "reference_ci_statistic": "mean of production-weighted 2025 solar manufacturing CI samples"
+  },
+  "computing_detail_constants": {
+    "gpu_count": 8,
+    "h100_die_area_cm2": 8.14,
+    "logic_node": "5nm proxy for 4nm COTS H100",
+    "gps_5nm_g_per_cm2": 225.0,
+    "mps_5nm_g_per_cm2": 500.0,
+    "gpu_ci_source": "Taiwan 2024--2025 hourly lifecycle CI",
+    "cpu_count": 2,
+    "cpu_model": "Intel Xeon Platinum 8480C",
+    "cpu_effective_die_area_cm2": 16.0,
+    "cpu_logic_node": "10nm proxy for Intel 7 Sapphire Rapids",
+    "gps_10nm_g_per_cm2": 150.0,
+    "mps_10nm_g_per_cm2": 500.0,
+    "cpu_ci_region_mix": "United States 50%, Ireland 50%, 2024--2025 hourly lifecycle CI",
+    "hbm3_capacity_gb": 640.0,
+    "hbm3_eps_over_bd_kwh_per_gb": 0.075,
+    "hbm3_non_electric_kgco2e_per_gb": 0.20872,
+    "hbm3_ci_source": "South Korea 2024--2025 hourly lifecycle CI",
+    "system_dram_capacity_gb": 2048.0,
+    "system_dram_technology_proxy": "10nm DDR4",
+    "system_dram_embodied_carbon_g_per_gb": 65.0,
+    "system_dram_electric_carbon_ref_g_per_gb": 35.74,
+    "system_dram_ref_ci_gco2e_per_kwh": 417.06,
+    "system_dram_eps_kwh_per_gb": 0.08569510382199204,
+    "system_dram_non_electric_kgco2e_per_gb": 0.029259999999999998,
+    "dgx_h100_ssd_capacity_gb": 30720.0,
+    "ssd_model": "Seagate Nytro 3530",
+    "ssd_embodied_carbon_g_per_gb": 6.27,
+    "ssd_energy_carbon_ref_g_per_gb": 4.25,
+    "ssd_other_carbon_g_per_gb": 2.02,
+    "auxiliary_system_overhead_fraction": 0.1
+  },
+  "ci_distribution_sources": {
+    "gpu": {
+      "zone_code": "TW",
+      "years": [
+        2024,
+        2025
+      ],
+      "source_files": [
+        "data/snapshots_2026-02-10_TW-2024-hourly.csv",
+        "data/snapshots_2026-02-10_TW-2025-hourly.csv"
+      ],
+      "year_stats": {
+        "2024": {
+          "sample_count": 8784.0,
+          "min": 312.73,
+          "p20": 483.366,
+          "median": 531.43,
+          "p80": 571.31,
+          "max": 614.26
+        },
+        "2025": {
+          "sample_count": 8760.0,
+          "min": 323.84,
+          "p20": 476.41400000000004,
+          "median": 520.065,
+          "p80": 569.172,
+          "max": 620.98
+        }
+      },
+      "combined_stats": {
+        "sample_count": 17544.0,
+        "min": 312.73,
+        "p20": 480.12,
+        "median": 526.345,
+        "p80": 570.302,
+        "max": 620.98
+      }
+    },
+    "hbm3": {
+      "zone_code": "KR",
+      "years": [
+        2024,
+        2025
+      ],
+      "source_files": [
+        "data/snapshots_2026-02-10_KR-2024-hourly.csv",
+        "data/snapshots_2026-02-10_KR-2025-hourly.csv"
+      ],
+      "year_stats": {
+        "2024": {
+          "sample_count": 8784.0,
+          "min": 250.92,
+          "p20": 383.942,
+          "median": 421.46,
+          "p80": 455.03999999999996,
+          "max": 505.06
+        },
+        "2025": {
+          "sample_count": 8760.0,
+          "min": 230.18,
+          "p20": 369.128,
+          "median": 425.37,
+          "p80": 468.676,
+          "max": 523.29
+        }
+      },
+      "combined_stats": {
+        "sample_count": 17544.0,
+        "min": 230.18,
+        "p20": 377.38599999999997,
+        "median": 423.08,
+        "p80": 462.374,
+        "max": 523.29
+      }
+    },
+    "cpu_united_states": {
+      "zone_code": "US",
+      "years": [
+        2024,
+        2025
+      ],
+      "source_files": [
+        "data/snapshots_2026-02-10_US-2024-hourly.csv",
+        "data/snapshots_2026-02-10_US-2025-hourly.csv"
+      ],
+      "year_stats": {
+        "2024": {
+          "sample_count": 8784.0,
+          "min": 277.39,
+          "p20": 366.722,
+          "median": 405.33,
+          "p80": 444.74800000000005,
+          "max": 516.17
+        },
+        "2025": {
+          "sample_count": 8760.0,
+          "min": 268.11,
+          "p20": 370.776,
+          "median": 414.23,
+          "p80": 450.674,
+          "max": 521.84
+        }
+      },
+      "combined_stats": {
+        "sample_count": 17544.0,
+        "min": 268.11,
+        "p20": 368.642,
+        "median": 409.67,
+        "p80": 448.46400000000006,
+        "max": 521.84
+      }
+    },
+    "cpu_ireland": {
+      "zone_code": "IE",
+      "years": [
+        2024,
+        2025
+      ],
+      "source_files": [
+        "data/snapshots_2026-02-10_IE-2024-hourly.csv",
+        "data/snapshots_2026-02-10_IE-2025-hourly.csv"
+      ],
+      "year_stats": {
+        "2024": {
+          "sample_count": 8784.0,
+          "min": 113.39,
+          "p20": 228.864,
+          "median": 367.15999999999997,
+          "p80": 491.384,
+          "max": 592.03
+        },
+        "2025": {
+          "sample_count": 8760.0,
+          "min": 104.51,
+          "p20": 178.418,
+          "median": 303.15999999999997,
+          "p80": 400.18600000000004,
+          "max": 573.99
+        }
+      },
+      "combined_stats": {
+        "sample_count": 17544.0,
+        "min": 104.51,
+        "p20": 198.308,
+        "median": 330.815,
+        "p80": 450.418,
+        "max": 592.03
+      }
+    },
+    "dram": {
+      "source": "data/memory_storage_manufacturing_ci_samples_2024_2025.csv",
+      "technology": "Memory(DRAM)",
+      "table1_region_weights": {
+        "US": 0.03,
+        "China": 0.18,
+        "Taiwan": 0.2,
+        "Korea": 0.52,
+        "Japan": 0.07,
+        "Europe": 0.0,
+        "Other": 0.0
+      },
+      "combined_stats": {
+        "sample_count": 20000.0,
+        "min": 201.86,
+        "p20": 397.086,
+        "median": 457.03499999999997,
+        "p80": 519.81,
+        "max": 660.09
+      }
+    },
+    "ssd": {
+      "source": "data/memory_storage_manufacturing_ci_samples_2024_2025.csv",
+      "technology": "Storage(NAND)",
+      "table1_region_weights": {
+        "US": 0.03,
+        "China": 0.26,
+        "Taiwan": 0.04,
+        "Korea": 0.3,
+        "Japan": 0.3,
+        "Europe": 0.0,
+        "Other": 0.07
+      },
+      "combined_stats": {
+        "sample_count": 20000.0,
+        "min": 167.27,
+        "p20": 403.38,
+        "median": 469.695,
+        "p80": 518.92,
+        "max": 649.9
+      }
+    }
+  },
+  "distribution_medians": {
+    "gpu_taiwan_ci_gco2e_per_kwh": 526.345,
+    "hbm3_korea_ci_gco2e_per_kwh": 423.08,
+    "cpu_us_ireland_equal_mix_ci_gco2e_per_kwh": 389.645,
+    "cpu_us_ci_gco2e_per_kwh": 409.67,
+    "cpu_ireland_ci_gco2e_per_kwh": 330.815,
+    "dram_ci_gco2e_per_kwh": 457.03499999999997,
+    "nand_ci_gco2e_per_kwh": 469.695,
+    "solar_median_ci_gco2e_per_kwh": 498.28,
+    "solar_mean_ci_gco2e_per_kwh": 492.32016234338363,
+    "eps_5nm_kwh_per_cm2_weighted_median": 2.59599384,
+    "yield_5nm_weighted_median": 0.91053929,
+    "eps_10nm_kwh_per_cm2_weighted_median": 1.06502311,
+    "yield_10nm_weighted_median": 0.90345146
+  },
+  "computing_hardware_reconstruction_checks_not_used_as_baseline": {
+    "LLMSpace": {
+      "method": "LLMSpace Table 6 COTS DGX H100 computing-HW value",
+      "total_kgco2e": 960.0,
+      "total_tco2e": 0.96,
+      "check_not_used_in_table": {
+        "method": "LLMSpace CPA constants applied directly to the DGX H100 component capacities",
+        "gpu_kgco2e": 195.36,
+        "cpu_kgco2e": 68.8,
+        "hbm_kgco2e": 1152.0,
+        "system_dram_kgco2e": 819.2,
+        "storage_kgco2e": 552.9599999999999,
+        "auxiliary_overhead_fraction": 0.1,
+        "total_kgco2e": 3067.1520000000005,
+        "total_tco2e": 3.0671520000000005
+      }
+    },
+    "NE": {
+      "method": "NE supplementary server manufacturing energy times average manufacturing CI",
+      "server_manufacturing_energy_kwh": 3583.0,
+      "average_ci_gco2e_per_kwh": 271.0,
+      "total_kgco2e": 970.993,
+      "total_tco2e": 0.9709930000000001
+    },
+    "EIR": {
+      "method": "Dirty Bits deterministic compute intensities mapped to the DGX H100 hardware capacities",
+      "processor_cpa_kgco2e_per_cm2": 0.25,
+      "gpu_kgco2e": 16.28,
+      "cpu_kgco2e": 8.0,
+      "dram_intensity_ugco2e_per_gb_s": 3.0,
+      "mission_years": 5.0,
+      "memory_kgco2e_per_gb": 0.47304,
+      "memory_capacity_gb": 2688.0,
+      "memory_kgco2e": 1271.53152,
+      "ssd_kgco2e_per_gb": 0.16,
+      "storage_kgco2e": 4915.2,
+      "total_kgco2e": 6211.01152,
+      "total_tco2e": 6.2110115200000005
+    }
+  },
+  "baseline_table6_cots_component_values_tco2e": {
+    "LLMSpace": {
+      "Solar array": {
+        "manu": 3.25,
+        "launch": 0.59,
+        "reentry": null
+      },
+      "Battery": {
+        "manu": 0.63,
+        "launch": 0.51,
+        "reentry": null
+      },
+      "Radiative cooling": {
+        "manu": 2.29,
+        "launch": 2.41,
+        "reentry": null
+      },
+      "Computing system": {
+        "manu": 0.96,
+        "launch": 1.89,
+        "reentry": null
+      },
+      "Satellite bus and communication": {
+        "manu": 1.63,
+        "launch": 2.41,
+        "reentry": null
+      }
+    },
+    "NE": {
+      "Solar array": {
+        "manu": null,
+        "launch": null,
+        "reentry": null
+      },
+      "Battery": {
+        "manu": null,
+        "launch": null,
+        "reentry": null
+      },
+      "Radiative cooling": {
+        "manu": 2.29,
+        "launch": 2.41,
+        "reentry": null
+      },
+      "Computing system": {
+        "manu": 0.96,
+        "launch": 1.89,
+        "reentry": null
+      },
+      "Satellite bus and communication": {
+        "manu": 2.94,
+        "launch": 2.41,
+        "reentry": null
+      }
+    },
+    "EIR": {
+      "Solar array": {
+        "manu": 3.25,
+        "launch": 0.59,
+        "reentry": 6.429988571428571
+      },
+      "Battery": {
+        "manu": 0.63,
+        "launch": 0.51,
+        "reentry": 5.558125714285713
+      },
+      "Radiative cooling": {
+        "manu": null,
+        "launch": null,
+        "reentry": null
+      },
+      "Computing system": {
+        "manu": 0.96,
+        "launch": 1.89,
+        "reentry": 20.597759999999994
+      },
+      "Satellite bus and communication": {
+        "manu": 1.63,
+        "launch": 2.41,
+        "reentry": 26.26486857142857
+      }
+    }
+  },
+  "baseline_table6_cots_total_lifecycle_tco2e": {
+    "LLMSpace": 16.57,
+    "NE": 12.9,
+    "EIR": 11.87
+  },
+  "baseline_table6_cots_reentry_policy": "LLMSpace and NE re-entry are not reported in LLMSpace Table 6 COTS; EIR re-entry is completed with the Dirty Bits Falcon-9 re-entry intensity.",
+  "baselines_tco2e": {
+    "LLMSpace": {
+      "Total lifecycle embodied carbon": 16.57,
+      "Launch": 7.8100000000000005,
+      "Re-entry": null,
+      "Computing system": 0.96,
+      "Satellite bus and communication": 1.63,
+      "Solar array": 3.25,
+      "Battery": 0.63,
+      "Radiative cooling": 2.29
+    },
+    "NE": {
+      "Total lifecycle embodied carbon": 12.9,
+      "Launch": 6.71,
+      "Re-entry": null,
+      "Computing system": 0.96,
+      "Satellite bus and communication": 2.94,
+      "Solar array": null,
+      "Battery": null,
+      "Radiative cooling": 2.29
+    },
+    "EIR": {
+      "Total lifecycle embodied carbon": 11.87,
+      "Launch": 5.4,
+      "Re-entry": null,
+      "Computing system": 0.96,
+      "Satellite bus and communication": 1.63,
+      "Solar array": 3.25,
+      "Battery": 0.63,
+      "Radiative cooling": null
+    }
+  },
+  "component_baselines_tco2e": {
+    "LLMSpace": {
+      "Solar array": {
+        "manu": 3.25,
+        "launch": 0.59,
+        "reentry": null
+      },
+      "Battery": {
+        "manu": 0.63,
+        "launch": 0.51,
+        "reentry": null
+      },
+      "Radiative cooling": {
+        "manu": 2.29,
+        "launch": 2.41,
+        "reentry": null
+      },
+      "Computing system": {
+        "manu": 0.96,
+        "launch": 1.89,
+        "reentry": null
+      },
+      "Satellite bus and communication": {
+        "manu": 1.63,
+        "launch": 2.41,
+        "reentry": null
+      },
+      "Total": {
+        "manu": 8.76,
+        "launch": 7.8100000000000005,
+        "reentry": null
+      }
+    },
+    "NE": {
+      "Solar array": {
+        "manu": null,
+        "launch": null,
+        "reentry": null
+      },
+      "Battery": {
+        "manu": null,
+        "launch": null,
+        "reentry": null
+      },
+      "Radiative cooling": {
+        "manu": 2.29,
+        "launch": 2.41,
+        "reentry": null
+      },
+      "Computing system": {
+        "manu": 0.96,
+        "launch": 1.89,
+        "reentry": null
+      },
+      "Satellite bus and communication": {
+        "manu": 2.94,
+        "launch": 2.41,
+        "reentry": null
+      },
+      "Total": {
+        "manu": 6.1899999999999995,
+        "launch": 6.71,
+        "reentry": null
+      }
+    },
+    "EIR": {
+      "Solar array": {
+        "manu": 3.25,
+        "launch": 0.59,
+        "reentry": 6.429988571428571
+      },
+      "Battery": {
+        "manu": 0.63,
+        "launch": 0.51,
+        "reentry": 5.558125714285713
+      },
+      "Radiative cooling": {
+        "manu": null,
+        "launch": null,
+        "reentry": null
+      },
+      "Computing system": {
+        "manu": 0.96,
+        "launch": 1.89,
+        "reentry": 20.597759999999994
+      },
+      "Satellite bus and communication": {
+        "manu": 1.63,
+        "launch": 2.41,
+        "reentry": 26.26486857142857
+      },
+      "Total": {
+        "manu": 6.47,
+        "launch": 5.4,
+        "reentry": 58.85074285714285
+      }
+    }
+  }
+}

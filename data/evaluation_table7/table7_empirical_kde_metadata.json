@@ -1,0 +1,112 @@
+{
+  "base_seed": 20270707,
+  "draw_details": {
+    "cpu_ci": {
+      "bandwidth": 13.128344774916753,
+      "kde_source": "Gaussian kernel resampling fitted in Table 7 script",
+      "sample_count": 35088,
+      "stratified_seed": 20272725
+    },
+    "dram_ci": {
+      "bandwidth": 10.258894989922199,
+      "kde_source": "data/memory_storage_manufacturing_ci_kde_2024_2025.csv",
+      "sample_count": 20000,
+      "stratified_seed": 20274743
+    },
+    "eps_10nm": {
+      "bandwidth": 0.2730934509457578,
+      "kde_source": "data/eps_kde_figure2_style.csv",
+      "sample_count": 10,
+      "stratified_seed": 20280797
+    },
+    "eps_5nm": {
+      "bandwidth": 0.3112585016684494,
+      "kde_source": "data/eps_kde_figure2_style.csv",
+      "sample_count": 8,
+      "stratified_seed": 20278779
+    },
+    "gpu_ci": {
+      "bandwidth": 7.662431740423398,
+      "kde_source": "Gaussian kernel resampling fitted in Table 7 script",
+      "sample_count": 17544,
+      "stratified_seed": 20271716
+    },
+    "hbm3_ci": {
+      "bandwidth": 7.434040952349007,
+      "kde_source": "Gaussian kernel resampling fitted in Table 7 script",
+      "sample_count": 17544,
+      "stratified_seed": 20273734
+    },
+    "nand_ci": {
+      "bandwidth": 10.056016246848518,
+      "kde_source": "data/memory_storage_manufacturing_ci_kde_2024_2025.csv",
+      "sample_count": 20000,
+      "stratified_seed": 20275752
+    },
+    "payload_utilization": {
+      "bandwidth": 0.05474345772135469,
+      "kde_source": "data/payload_utilization_kde.csv",
+      "sample_count": 341,
+      "stratified_seed": 20277770
+    },
+    "solar_ci": {
+      "bandwidth": 11.394376022763709,
+      "kde_source": "data/solar_manufacturing_ci_kde_2025.csv",
+      "sample_count": 8760,
+      "stratified_seed": 20276761
+    },
+    "yield_10nm": {
+      "bandwidth": 0.008168207215751492,
+      "kde_source": "data/yield_kde_figure2_style.csv",
+      "sample_count": 21,
+      "stratified_seed": 20281806
+    },
+    "yield_5nm": {
+      "bandwidth": 0.004304486527741739,
+      "kde_source": "data/yield_kde_figure2_style.csv",
+      "sample_count": 21,
+      "stratified_seed": 20279788
+    }
+  },
+  "error_definition": "(estimate - ground_truth) / ground_truth * 100; negative values denote underestimation",
+  "ground_truth_definition": "Empirical-input accounting benchmark obtained by independently propagating the unsmoothed empirical marginal CDFs; this is not a direct measurement of component emissions.",
+  "included_stages": [
+    "manufacturing",
+    "launch"
+  ],
+  "input_sample_counts": {
+    "cpu_ci": 35088,
+    "dram_ci": 20000,
+    "eps_10nm": 10,
+    "eps_5nm": 8,
+    "gpu_ci": 17544,
+    "hbm3_ci": 17544,
+    "nand_ci": 20000,
+    "payload_utilization": 341,
+    "solar_ci": 8760,
+    "yield_10nm": 21,
+    "yield_5nm": 21
+  },
+  "kde_bandwidths": {
+    "cpu_ci": 13.128344774916753,
+    "dram_ci": 10.258894989922199,
+    "eps_10nm": 0.2730934509457578,
+    "eps_5nm": 0.3112585016684494,
+    "gpu_ci": 7.662431740423398,
+    "hbm3_ci": 7.434040952349007,
+    "nand_ci": 10.056016246848518,
+    "payload_utilization": 0.05474345772135469,
+    "solar_ci": 11.394376022763709,
+    "yield_10nm": 0.008168207215751492,
+    "yield_5nm": 0.004304486527741739
+  },
+  "latex_rows": [
+    "data/evaluation_table7/table7_top_rows.tex",
+    "data/evaluation_table7/table7_bottom_rows.tex"
+  ],
+  "result_csv": "data/evaluation_table7/table7_empirical_kde_results.csv",
+  "sample_count_per_path": 50000,
+  "sampling_design": "Independent stratified marginal CDF draws with common probability points for the empirical and KDE paths; payload utilization is shared by all components within a realization.",
+  "spacecarbon_definition": "Accounting distribution obtained by sampling KDE curves fitted to the same input marginals. Saved bounded density grids are used where available; Gaussian kernel fits are constructed for the regional processor and HBM carbon-intensity inputs.",
+  "total_definition": "Components are summed within each realization before percentiles are calculated."
+}

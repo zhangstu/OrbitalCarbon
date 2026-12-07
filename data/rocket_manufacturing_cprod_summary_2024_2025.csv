@@ -1,0 +1,3 @@
+stage,totalCarbon_tCO2e,electricityShare,averageCi_gCO2e_per_kWh,hourlyCiSampleCount,hourlyCiMean_gCO2e_per_kWh,hourlyCiStd_gCO2e_per_kWh,electricityCarbon_tCO2e,alpha_tCO2e,manufacturingElectricity_kWh,cprodMean_tCO2e,cprodStd_tCO2e,cprodMin_tCO2e,cprodP05_tCO2e,cprodMedian_tCO2e,cprodP95_tCO2e,cprodMax_tCO2e,kdeBandwidth_tCO2e
+Falcon-9 stage 1,423.000000,0.290000,408.008789,17544,408.008789,44.292046,122.670000,300.330000,300655.288267,423.000000,13.316638,380.938689,400.474067,423.499452,443.784213,457.223956,1.999285
+Falcon-9 stage 2,108.500000,0.290000,408.008789,17544,408.008789,44.292046,31.465000,77.035000,77118.436825,108.500000,3.415733,97.711224,102.722072,108.628110,113.831175,117.278485,0.512819

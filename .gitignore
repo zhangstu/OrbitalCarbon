@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.DS_Store
+# Generated figures
+Figures/
+# Raw Electricity Maps data are not redistributed
+data/snapshots_*.csv
+data/electricitymaps/
+data/*_samples_*.csv

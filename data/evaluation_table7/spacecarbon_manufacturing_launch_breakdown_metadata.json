@@ -1,0 +1,33 @@
+{
+  "base_seed": 20270707,
+  "calculation": "For each OrbitalCarbon realization, components are first summed within manufacturing and launch. Bar heights are medians of those stage totals. Overall shares are medians of the realization-wise manufacturing/(manufacturing+launch) and launch/(manufacturing+launch) ratios. Within-stage component shares are medians of realization-wise component/stage ratios; those five medians are normalized to 100% only to close each displayed stack.",
+  "caption_claim": "Launch contributes the larger typical share of OrbitalCarbon's manufacturing-plus-launch footprint. Solar dominates manufacturing, whereas cooling and bus/communication are the largest launch allocations.",
+  "caption_note": "Bars show median manufacturing and launch totals. Segment labels show normalized medians of realization-wise component shares within each stage, and the percentages above the bars show median stage shares of the manufacturing-plus-launch total.",
+  "figures": {
+    "pdf": "Figures/spacecarbon_manufacturing_launch_breakdown.pdf",
+    "png": "Figures/spacecarbon_manufacturing_launch_breakdown.png",
+    "svg": "Figures/spacecarbon_manufacturing_launch_breakdown.svg"
+  },
+  "input": "The OrbitalCarbon KDE path and inputs recorded in data/evaluation_table7/table7_empirical_kde_metadata.json",
+  "joint_total_median_tco2e": 19.73305043934907,
+  "launch_median_overall_share_percent": 56.75497362505821,
+  "launch_stage_median_tco2e": 11.191529780730052,
+  "launch_stage_p5_tco2e": 9.588098320566408,
+  "launch_stage_p95_tco2e": 46.1722658487162,
+  "limitations": [
+    "Component-wise medians of compositional shares need not sum exactly to 100%, so the within-stage median shares are normalized only for the closed visual stacks; both raw and normalized values are retained in the result CSV.",
+    "The ratio of the two median bar heights can differ slightly from the median realization-wise overall shares printed above the bars."
+  ],
+  "manufacturing_median_overall_share_percent": 43.24502637494179,
+  "manufacturing_stage_median_tco2e": 8.54943697123851,
+  "manufacturing_stage_p5_tco2e": 8.216838702618086,
+  "manufacturing_stage_p95_tco2e": 8.81243486097211,
+  "model": "OrbitalCarbon",
+  "result_csv": "data/evaluation_table7/spacecarbon_manufacturing_launch_breakdown.csv",
+  "sample_count": 50000,
+  "scope": [
+    "manufacturing",
+    "launch"
+  ],
+  "totals_csv": "data/evaluation_table7/spacecarbon_manufacturing_launch_breakdown_totals.csv"
+}

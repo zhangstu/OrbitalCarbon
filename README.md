@@ -2,7 +2,7 @@
 
 This repository has the code and data for the paper:
 
-> **Revealing the Overlooked Embodied Carbon of Orbital Data Centers via an Uncertainty-Aware Accounting Model**
+> **Revealing the Overlooked Embodied Carbon of Computing Systems in Space via an Uncertainty-Aware Accounting Model**
 > Xiaoyang Zhang, He Fang, Rui Liang, Kuai Dai.
 > *Proceedings of the AAAI Conference on Artificial Intelligence (AAAI-27)*, 2027.
 
@@ -98,7 +98,7 @@ Other data sources:
 
 ```bibtex
 @inproceedings{zhang2027orbitalcarbon,
-  title     = {Revealing the Overlooked Embodied Carbon of Orbital Data Centers via an Uncertainty-Aware Accounting Model},
+  title     = {Revealing the Overlooked Embodied Carbon of Computing Systems in Space via an Uncertainty-Aware Accounting Model},
   author    = {Zhang, Xiaoyang and Fang, He and Liang, Rui and Dai, Kuai},
   booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
   year      = {2027}

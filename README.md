@@ -3,7 +3,7 @@
 This repository has the code and data for the paper:
 
 > **Revealing the Overlooked Carbon Footprint of Computing Systems in Space via an Uncertainty-Aware Accounting Model**
-> Xiaoyang Zhang, He Fang, Rui Liang, Kuai Dai.
+> Xiaoyang Zhang, Fang He, Rui Liang, Kuai Dai.
 > *Proceedings of the AAAI Conference on Artificial Intelligence (AAAI-27)*, 2027.
 
 OrbitalCarbon is an uncertainty-aware carbon-accounting framework for the
@@ -99,7 +99,7 @@ Other data sources:
 ```bibtex
 @inproceedings{zhang2027orbitalcarbon,
   title     = {Revealing the Overlooked Carbon Footprint of Computing Systems in Space via an Uncertainty-Aware Accounting Model},
-  author    = {Zhang, Xiaoyang and Fang, He and Liang, Rui and Dai, Kuai},
+  author    = {Zhang, Xiaoyang and He, Fang and Liang, Rui and Dai, Kuai},
   booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
   year      = {2027}
 }
